@@ -1,0 +1,5 @@
+# entorno virtual 
+venv/
+
+#bytecode y cache de python
+__pycache__/
