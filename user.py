@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, status
 from pydantic import BaseModel
 
 
@@ -9,7 +9,7 @@ class UserCreate(BaseModel):
     password: str
 
 #endpoint to create a new user
-@router.post("/users")
+@router.post("/users", status_code = status.HTTP_201_CREATED)
 async def create_user(user: UserCreate):
     """
     Create a new user.
