@@ -1,6 +1,6 @@
 from pwdlib import PasswordHash
 
-password_hash  = PasswordHash.recommend()
+password_hash  = PasswordHash.recommended()
 def hashear_password(password: str) -> str:
     """Hash a password using bcrypt."""
 

@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session, Mapped, mapped_column
 from typing import Annotated
 from database import get_db, Base
 from sqlalchemy import select
-
+from seguridad import hashear_password
 
 router  = APIRouter(prefix="/users", tags=["users"])
 
@@ -47,5 +47,8 @@ async def create_user(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="El nombre de usuario ya existe")
 
     #crear nuevo usuario
- 
+    nuevo_usuario = User(username=user.username, password=hashear_password(user.password))
+    sesion.add(nuevo_usuario)
+    sesion.commit()
+    sesion.refresh(nuevo_usuario)
     return {"message": "User created successfully", "user": user}   
