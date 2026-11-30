@@ -3,3 +3,4 @@ venv/
 
 #bytecode y cache de python
 __pycache__/
+leonidas.db
