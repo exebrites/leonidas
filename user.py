@@ -5,6 +5,7 @@ from typing import Annotated
 from database import get_db, Base
 from sqlalchemy import select
 from seguridad import hashear_password
+from fastapi.responses import JSONResponse
 
 router  = APIRouter(prefix="/users", tags=["users"])
 
@@ -28,9 +29,13 @@ class UserCreate(BaseModel):
             raise ValueError("El nombre de usuario no puede estar vacío")
         return username
 
+class UserResponse(BaseModel):
+    id: int
+    username: str
+
 
 #endpoint to create a new user
-@router.post("/users", status_code = status.HTTP_201_CREATED)
+@router.post("/users", response_model=UserResponse, status_code = status.HTTP_201_CREATED)
 async def create_user(
     sesion : Annotated[Session, Depends(get_db)],
     user: UserCreate
@@ -51,4 +56,5 @@ async def create_user(
     sesion.add(nuevo_usuario)
     sesion.commit()
     sesion.refresh(nuevo_usuario)
-    return {"message": "User created successfully", "user": user}   
+
+    return   {"id": nuevo_usuario.id, "username": nuevo_usuario.username}
