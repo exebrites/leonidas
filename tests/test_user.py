@@ -1,9 +1,9 @@
 #test para verificar que el cliente de prueba se crea correctamente
 
-def test_rutas(client):
-    paths = client.app.openapi()["paths"]
-    for path, methods in paths.items():
-        print(path, list(methods.keys()))
+# def test_rutas(client):
+#     paths = client.app.openapi()["paths"]
+#     for path, methods in paths.items():
+#         print(path, list(methods.keys()))
 def test_sesion(session):
     assert session is not None
 

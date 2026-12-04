@@ -6,7 +6,7 @@ from database import Base, get_db
 from sqlalchemy.orm import Session
 from  main import app
 from fastapi.testclient import TestClient
-from user import User
+from models import User
 
 #declorardor fixture
 @pytest.fixture

@@ -5,7 +5,7 @@ from fastapi import FastAPI
 
 from database import Base, engine
 # from products import router as products_router
-from user import router as users_router
+from routers.users import router as users_router
 
 # @asynccontextmanager
 # async def lifespan(_: FastAPI) -> AsyncIterator[None]:
