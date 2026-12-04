@@ -6,15 +6,10 @@ from database import get_db, Base
 from sqlalchemy import select
 from seguridad import hashear_password
 from fastapi.responses import JSONResponse
+from models import User
 
 router  = APIRouter(prefix="/users", tags=["users"])
 
-# modelo de usuario para la base de datos
-class User(Base):
-    __tablename__ = "users"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    username: Mapped[str] = mapped_column(unique=True)
-    password: Mapped[str] 
 
 #esquemas de pydantic para la validación de datos
 class UserCreate(BaseModel):
