@@ -35,7 +35,7 @@ class UserResponse(BaseModel):
 
 
 #endpoint to create a new user
-@router.post("/users", response_model=UserResponse, status_code = status.HTTP_201_CREATED)
+@router.post("/", response_model=UserResponse, status_code = status.HTTP_201_CREATED)
 async def create_user(
     sesion : Annotated[Session, Depends(get_db)],
     user: UserCreate
