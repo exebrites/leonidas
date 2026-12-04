@@ -11,8 +11,6 @@ from schemas import UserCreate, UserResponse
 
 router  = APIRouter(prefix="/users", tags=["users"])
 
-
-
 #endpoint to create a new user
 @router.post("/", response_model=UserResponse, status_code = status.HTTP_201_CREATED)
 async def create_user(
