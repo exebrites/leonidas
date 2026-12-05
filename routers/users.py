@@ -4,10 +4,11 @@ from sqlalchemy.orm import Session, Mapped, mapped_column
 from typing import Annotated
 from database import get_db, Base
 from sqlalchemy import select
-from seguridad import hashear_password, verificar_password
+from seguridad import hashear_password, verificar_password, crear_token_jwt
 from fastapi.responses import JSONResponse
 from models import User
 from schemas import UserCreate, UserResponse
+from fastapi.security import OAuth2PasswordRequestForm
 
 router  = APIRouter(prefix="/users", tags=["users"])
 
@@ -39,7 +40,7 @@ async def create_user(
 @router.post("/login")
 async def login_user(
     sesion : Annotated[Session, Depends(get_db)],
-    user: UserCreate
+    form: Annotated[OAuth2PasswordRequestForm, Depends()]
     ):
     """
     Login a user.
@@ -47,11 +48,18 @@ async def login_user(
     # Logic to login a user
 
     #validar username y password en db
-    consulta = select(User).where(User.username == user.username)
+    consulta = select(User).where(User.username == form.username)
     user_db = sesion.scalars(consulta).first()
 
-    #TODO modificar la validacion para que compare el password hasheado
-    if not user_db or not verificar_password(user.password, user_db.password):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Credenciales inválidas")
+    #validar credenciales
+    if not user_db or not verificar_password(form.password, user_db.password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Credenciales inválidas",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
-    return   {"id": user_db.id, "username": user_db.username}
+    #TODO crear token JWT y devolverlo al usuario
+    token = crear_token_jwt(user_db.username)
+    
+    return   {"id": user_db.id, "username": user_db.username, "token": token}
