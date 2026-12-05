@@ -16,3 +16,4 @@ def crear_token_jwt(nombre_usuario: str) -> str:
     # TODO: Implement JWT token creation
     payload = {"sub": nombre_usuario, "exp": datetime.now(timezone.utc) + timedelta(minutes=30)}
     token = jwt.encode(payload, "your_secret_key", algorithm="HS256")
+    return token

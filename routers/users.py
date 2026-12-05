@@ -62,4 +62,4 @@ async def login_user(
     #TODO crear token JWT y devolverlo al usuario
     token = crear_token_jwt(user_db.username)
     
-    return   {"id": user_db.id, "username": user_db.username, "token": token}
+    return   {"access_token": token, "token_type": "bearer"}
