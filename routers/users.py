@@ -37,7 +37,7 @@ async def create_user(
 
     return   {"id": nuevo_usuario.id, "username": nuevo_usuario.username}
 
-@router.post("/login")
+@router.post("/login", status_code = status.HTTP_200_OK)
 async def login_user(
     sesion : Annotated[Session, Depends(get_db)],
     form: Annotated[OAuth2PasswordRequestForm, Depends()]
