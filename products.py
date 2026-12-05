@@ -17,28 +17,6 @@ from sqlalchemy.orm import Session , Mapped , mapped_column
 
 from database import Base, get_db
 
-class Product(Base):
-    __tablename__ = "products"
-    # __table_args__ = (
-    #     CheckConstraint("price >= 0", name="ck_products_price_non_negative"),
-    #     CheckConstraint("stock >= 0", name="ck_products_stock_non_negative"),
-    # )
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(150), nullable=False, index=True)
-    description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    price: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
-    stock: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.current_timestamp()
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        nullable=False,
-        server_default=func.current_timestamp(),
-        onupdate=func.current_timestamp(),
-    )
-
 
 class ProductInput(BaseModel):
     name: str = Field(min_length=1, max_length=150)
