@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session, Mapped, mapped_column
 from typing import Annotated
 from database import get_db, Base
 from sqlalchemy import select
-from seguridad import hashear_password
+from seguridad import hashear_password, verificar_password
 from fastapi.responses import JSONResponse
 from models import User
 from schemas import UserCreate, UserResponse
@@ -35,3 +35,23 @@ async def create_user(
     sesion.refresh(nuevo_usuario)
 
     return   {"id": nuevo_usuario.id, "username": nuevo_usuario.username}
+
+@router.post("/login")
+async def login_user(
+    sesion : Annotated[Session, Depends(get_db)],
+    user: UserCreate
+    ):
+    """
+    Login a user.
+    """
+    # Logic to login a user
+
+    #validar username y password en db
+    consulta = select(User).where(User.username == user.username)
+    user_db = sesion.scalars(consulta).first()
+
+    #TODO modificar la validacion para que compare el password hasheado
+    if not user_db or not verificar_password(user.password, user_db.password):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Credenciales inválidas")
+
+    return   {"id": user_db.id, "username": user_db.username}
