@@ -4,10 +4,11 @@ from sqlalchemy.orm import Session, Mapped, mapped_column
 from typing import Annotated
 from database import get_db, Base
 from sqlalchemy import select
-from seguridad import hashear_password
+from seguridad import hashear_password, verificar_password, crear_token_jwt
 from fastapi.responses import JSONResponse
 from models import User
 from schemas import UserCreate, UserResponse
+from fastapi.security import OAuth2PasswordRequestForm
 
 router  = APIRouter(prefix="/users", tags=["users"])
 
@@ -35,3 +36,30 @@ async def create_user(
     sesion.refresh(nuevo_usuario)
 
     return   {"id": nuevo_usuario.id, "username": nuevo_usuario.username}
+
+@router.post("/login", status_code = status.HTTP_200_OK)
+async def login_user(
+    sesion : Annotated[Session, Depends(get_db)],
+    form: Annotated[OAuth2PasswordRequestForm, Depends()]
+    ):
+    """
+    Login a user.
+    """
+    # Logic to login a user
+
+    #validar username y password en db
+    consulta = select(User).where(User.username == form.username)
+    user_db = sesion.scalars(consulta).first()
+
+    #validar credenciales
+    if not user_db or not verificar_password(form.password, user_db.password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Credenciales inválidas",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    #TODO crear token JWT y devolverlo al usuario
+    token = crear_token_jwt(user_db.username)
+    
+    return   {"access_token": token, "token_type": "bearer"}
