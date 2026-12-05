@@ -1,5 +1,6 @@
 from pwdlib import PasswordHash
-
+import jwt
+from datetime import datetime, timedelta,timezone
 password_hash  = PasswordHash.recommended()
 def hashear_password(password: str) -> str:
     """Hash a password using bcrypt."""
@@ -13,5 +14,5 @@ def verificar_password(password: str, hashed_password: str) -> bool:
 def crear_token_jwt(nombre_usuario: str) -> str:
     """Create a JWT token."""
     # TODO: Implement JWT token creation
-    payload = {"sub": nombre_usuario, "exp": datetime.utcnow() + timedelta(minutes=30)}
+    payload = {"sub": nombre_usuario, "exp": datetime.now(timezone.utc) + timedelta(minutes=30)}
     token = jwt.encode(payload, "your_secret_key", algorithm="HS256")
