@@ -18,7 +18,7 @@ class Product(Base):
     #nombre del producto 
     nombre_producto: Mapped[str] = mapped_column(unique=True)
     #descripcion del producto
-    descripcion: Mapped[str] = mapped_column(nullable=True, max_length=200)
+    descripcion: Mapped[str] = mapped_column(nullable=True)
     #precio del producto
     precio: Mapped[float] = mapped_column(nullable=False)
     #cantidad en stock del producto
